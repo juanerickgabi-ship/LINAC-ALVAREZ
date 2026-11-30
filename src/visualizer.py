@@ -23,12 +23,12 @@ def plot_phase_space(
     
     phi_s_rad = np.radians(phi_s_deg)
 
-    # 1. Desviaciones de fase (grados) y energía (keV) en la entrada y salida[cite: 15, 19]
+    # 1. Desviaciones de fase (grados) y energía (keV) en la entrada y salida
     delta_phi_init = np.degrees(hist_phi[0] - phi_s_rad)
     delta_T_init = (hist_T[0] - T_sync[0]) * 1000.0  # Convertir a keV
 
     delta_phi_final = np.degrees(hist_phi[-1] - phi_s_rad)
-    delta_T_final = (hist_T[-1] - T_sync[-1]) * 1000.0  # Convertir a keV[cite: 19]
+    delta_T_final = (hist_T[-1] - T_sync[-1]) * 1000.0  # Convertir a keV
 
     # 2. Crear panel con subplots comparativos
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5), sharey=True)
@@ -77,7 +77,7 @@ def plot_phase_space(
     ax2.axvline(60, color="darkgray", linestyle=":", linewidth=1.2)
     ax2.set_title(
         r"Salida ($T_{final} \approx 50.0$ MeV)", fontsize=16, fontweight="bold"
-    )  #[cite: 10]
+    )
     ax2.set_xlabel(r"Desviación de fase $\Delta\phi$ (grados)", fontsize=14)
     ax2.set_xlim(-60, 60)
     ax2.grid(True, linestyle=":", alpha=0.6)

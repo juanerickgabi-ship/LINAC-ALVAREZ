@@ -11,15 +11,15 @@ from tracking import track_bunch
 def calculate_theoretical_mu(
     T_sync: np.ndarray, qV_gap: float = 1.0, phi_s_deg: float = -30.0
 ):
-    """Calcula el avance de fase teórico mu_n [grados/celda] en cada etapa del LINAC[cite: 8, 16]."""
+    """Calcula el avance de fase teórico mu_n [grados/celda] en cada etapa del LINAC."""
     phi_s_rad = np.radians(phi_s_deg)
-    sin_term = -np.sin(phi_s_rad)  # -sin(-30°) = 0.5[cite: 8]
+    sin_term = -np.sin(phi_s_rad)  # -sin(-30°) = 0.5
 
-    # Factores relativistas de la partícula síncrona en cada celda[cite: 16]
+    # Factores relativistas de la partícula síncrona en cada celda
     gamma = get_gamma(T_sync[1:], M_PROTON_MEV)
     beta = get_beta(T_sync[1:], M_PROTON_MEV)
 
-    # Ecuación teórica: mu^2 = (2*pi * qV * -sin(phi_s)) / (mc^2 * beta^2 * gamma^3)[cite: 8, 16]
+    # Ecuación teórica: mu^2 = (2*pi * qV * -sin(phi_s)) / (mc^2 * beta^2 * gamma^3)
     mu_squared = (2.0 * np.pi * qV_gap * sin_term) / (
         M_PROTON_MEV * (beta**2) * (gamma**3)
     )
@@ -33,7 +33,7 @@ def simulate_synchrotron_oscillation(
 ):
     """Simula la trayectoria de una partícula perturbada y calcula el avance de fase
 
-    en cada semioscilación[cite: 16].
+    en cada semioscilación.
     """
     cell_lengths, T_sync, _ = design_linac(phi_s_deg=phi_s_deg)
 
@@ -41,20 +41,20 @@ def simulate_synchrotron_oscillation(
     T0_particle = np.array([T_sync[0]])
     phi0_particle = np.array([phi_s_rad + np.radians(perturbation_deg)])
 
-    # Seguimiento celda a celda[cite: 14]
+    # Seguimiento celda a celda
     hist_T, hist_phi = track_bunch(
         cell_lengths, T0_particle, phi0_particle, qV_gap=1.0, f_rf=352.2e6
     )
 
-    # Desviación de fase en grados a lo largo del acelerador[cite: 16]
+    # Desviación de fase en grados a lo largo del acelerador
     delta_phi_deg = np.degrees(hist_phi[:, 0] - phi_s_rad)
 
-    # Avance de fase teórico celda por celda[cite: 16]
+    # Avance de fase teórico celda por celda
     mu_theory_deg = calculate_theoretical_mu(
         T_sync, qV_gap=1.0, phi_s_deg=phi_s_deg
     )
 
-    # Encontrar las posiciones de TODOS los cruces por cero mediante interpolación lineal[cite: 16]
+    # Encontrar las posiciones de TODOS los cruces por cero mediante interpolación lineal
     zero_crossings = []
     for i in range(len(delta_phi_deg) - 1):
         if delta_phi_deg[i] * delta_phi_deg[i + 1] <= 0:
@@ -63,7 +63,7 @@ def simulate_synchrotron_oscillation(
             )
             zero_crossings.append(cell_zero)
 
-    # Calcular avance de fase mu = 180° / Delta_n para cada semioscilación[cite: 16]
+    # Calcular avance de fase mu = 180° / Delta_n para cada semioscilación
     sim_cells_mid = []
     sim_mu_points = []
     for k in range(len(zero_crossings) - 1):
@@ -84,7 +84,7 @@ def simulate_synchrotron_oscillation(
 def plot_synchrotron_results(
     delta_phi_deg, mu_theory_deg, sim_cells_mid, sim_mu_points
 ):
-    """Grafica la oscilación de fase y la comparación continua vs discreta del avance de fase[cite: 18, 19]."""
+    """Grafica la oscilación de fase y la comparación continua vs discreta del avance de fase."""
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.5, 7.5), sharex=True)
     cells = np.arange(len(delta_phi_deg))
 
@@ -108,7 +108,7 @@ def plot_synchrotron_results(
     ax1.grid(True, linestyle=":", alpha=0.6)
     ax1.legend(loc="upper right")
 
-    # Panel 2: Avance de fase mu_n (Curva teórica continua vs Puntos medidos por semioscilación)[cite: 16, 19]
+    # Panel 2: Avance de fase mu_n (Curva teórica continua vs Puntos medidos por semioscilación)
     ax2.plot(
         cells[1:],
         mu_theory_deg,

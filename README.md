@@ -1,5 +1,9 @@
 # Simulación Dinámica y Diseño de un Acelerador Lineal (LINAC tipo Álvarez)
 
+**Autores:** Erick Garcia 220018038; Gabriela Herrera 221018024; Juan Esteban Muñoz 223018065
+
+**Correo de contacto:** juanerick.gaby@gmail.com
+
 **Asignatura:** Física Computacional 2
 
 **Nombre del Proyecto:** Proyecto: P19 - Acelerador Lineal de Protones
@@ -99,6 +103,7 @@ python P19-Acelerador-lineal.ipnyb
 - `src/`: Código fuente modular en Python.
 - `figuras/`: Gráficos en alta resolución del espacio de fases, celdas y errores.
 - `resultados/`: Datos exportados de las simulaciones.
-- `informe_acelerador_lineal/`: Documentación y reporte del proyecto.
+- `INFORME_LINAC_ALVAREZ/`: Documentación y reporte del proyecto.
 - `P19-Acelerador-lineal.ipynb` : Notebook con el codigo fuente explicando cada parte del mismo.
 - `Avances/` : Documentación de avances hechos durante el proyecto.
+- Informe `informe_alvarez.pdf` y Poster `LINAC_ALVAREZ_POSTER`.

@@ -4,44 +4,66 @@
 % ==============================================================================
 \chapter{Marco Teórico}
 
-
 \section{Planteamiento del Problema y Justificación}
-El diseño de un LINAC tipo Álvarez requiere garantizar tres condiciones físicas simultáneas:
-1. **Sincronismo Geométrico:** La longitud de cada celda debe coincidir exactamente con la distancia recorrida por la partícula síncrona en un período de la onda de RF ($L_n = \beta_n \lambda$).
-2. **Estabilidad Longitudinal de Fase:** Las partículas desfasadas respecto al centro de masa del paquete deben experimentar una fuerza restauradora que limite el crecimiento de la emiteza longitudinal.
-3. **Tolerancia Operativa de RF:** El acelerador debe ser tolerante a pequeñas desviaciones térmicas y de frecuencia en la fuente de potencia de RF sin perder la captura del haz.
+El diseño de un acelerador lineal de partículas (\textit{LINAC}) tipo Álvarez exige satisfacer tres condiciones físicas fundamentales de forma simultánea:
+\begin{enumerate}
+    \item \textbf{Sincronismo Geométrico:} La longitud de cada celda $L_n$ debe adaptarse continuamente a la velocidad creciente de la partícula síncrona, de modo que el tiempo de tránsito coincida exactamente con un período de la onda de radiofrecuencia (RF) ($L_n = \beta_n \lambda$).
+    \item \textbf{Estabilidad Longitudinal de Fase:} Las partículas con desviaciones de fase o energía respecto al centro de masa del paquete deben experimentar una fuerza restauradora eficaz dentro del pozo de potencial de RF, acotando el crecimiento de la emiteza longitudinal.
+    \item \textbf{Tolerancia Operativa de RF:} La estructura debe presentar suficiente robustez frente a fluctuaciones térmicas y errores de frecuencia en la fuente de alimentación electromagnética sin comprometer la eficiencia de captura del haz.
+\end{enumerate}
 
-Este trabajo desarrolla un simulador discreto en Python que resuelve las ecuaciones de transporte relativista celda a celda, generando un marco riguroso para analizar la emiteza, la tasa de aceleración espacial y las ventanas de tolerancia operacional del acelerador.
+Para abordar esta problemática, en este trabajo se desarrolla un simulador numérico discreto en Python que resuelve celda a celda las ecuaciones de transporte relativista. Este modelo proporciona un marco cuantitativo riguroso para analizar la emiteza, el gradiente de aceleración espacial y las ventanas de tolerancia operacional del acelerador.
+
 \section{Fundamentos Físicos y Formulación Matemática}
 
+\subsection{Electrodinámica de la Cavidad y Modo $\text{TM}_{010}$}
+El acelerador tipo Álvarez opera en una cavidad cilíndrica resonante excitada en el modo electromagnético transversal magnético fundamental $\text{TM}_{010}$. En esta configuración, la componente de campo magnético es puramente acimutal ($B_\phi$), mientras que el campo eléctrico es estrictamente longitudinal ($E_z$) y presenta su amplitud máxima sobre el eje central de propagación ($r = 0$):
+\begin{equation}
+E_z(r, t) = E_0 J_0\left( \frac{x_{01} r}{R} \right) \cos(\omega_{\text{RF}} t + \phi),
+\end{equation}
+donde $E_0$ es la amplitud pico del campo, $J_0$ es la función de Bessel de primer tipo de orden cero, $x_{01} \approx 2.4048$ representa su primer cero, $R$ es el radio exterior del tanque metálico y $\omega_{\text{RF}} = 2\pi f_{\text{RF}}$ es la frecuencia angular de RF.
+
+Para evitar que las partículas sufran desaceleración durante el semiciclo negativo del campo oscilante, la cavidad incorpora tubos de deriva metálicos (\textit{drift tubes}) coaxiales que apantallan el haz, permitiendo la aceleración continua en los huecos interdigitales (\textit{gaps}).
+
 \subsection{Cinemática Relativista de Partículas Cargadas}
-Para un protón con energía en reposo $m_0 c^2 = 938.272\text{ MeV}$, la energía cinética $T_n$ en la celda $n$ determina el factor de Lorentz $\gamma_n$ y la velocidad adimensional $\beta_n$:
+Para un protón con masa en reposo $m_0 c^2 = 938.272\text{ MeV}$, la energía cinética $T_n$ en la celda $n$ determina de forma unívoca el factor de Lorentz $\gamma_n$ y la velocidad adimensional $\beta_n = v_n / c$:
 \begin{equation}
-\gamma_n = 1 + \frac{T_n}{m_0 c^2}
+\gamma_n = 1 + \frac{T_n}{m_0 c^2},
 \end{equation}
 \begin{equation}
-\beta_n = \sqrt{1 - \frac{1}{\gamma_n^2}} = \frac{\sqrt{T_n (T_n + 2 m_0 c^2)}}{T_n + m_0 c^2}
-\end{equation}
-
-\subsection{Condición de Sincronismo y Longitud de Celda}
-En una cavidad resonante que oscila a frecuencia angular $\omega = 2\pi f_{\text{RF}}$ con longitud de onda en el vacío $\lambda = c / f_{\text{RF}}$, el tiempo transcurrido mientras la partícula cruza una celda de longitud $L_n$ debe ser exactamente igual a un período de RF ($\tau = 1/f_{\text{RF}}$):
-\begin{equation}
-\Delta t_n = \frac{L_n}{\beta_n c} = \frac{1}{f_{\text{RF}}} \implies L_n = \beta_n \lambda
+\beta_n = \sqrt{1 - \frac{1}{\gamma_n^2}} = \frac{\sqrt{T_n (T_n + 2 m_0 c^2)}}{T_n + m_0 c^2}.
 \end{equation}
 
-\subsection{Ganancia de Energía y Estabilidad de Fase}
-La ganancia de energía cinética de la partícula síncrona al atravesar el hueco de aceleración (\textit{gap}) de la celda $n$ está dada por:
+\subsection{Condición de Sincronismo y Geometría de Celda}
+En una cavidad que oscila a frecuencia constante $f_{\text{RF}}$ con longitud de onda en el vacío $\lambda = c / f_{\text{RF}}$, el tiempo de tránsito $\Delta t_n$ a través de una celda de longitud $L_n$ debe ser exactamente igual a un período de RF ($\tau = 1 / f_{\text{RF}}$):
 \begin{equation}
-\Delta T_n = q V_{\text{gap}} \cos(\phi_s)
-\end{equation}
-donde $V_{\text{gap}} = 1.0\text{ MV}$ es la tensión de pico y $\phi_s = -30^\circ$ es la fase síncrona. La elección de $\phi_s < 0$ garantiza la estabilidad del pozo de potencial síncrono. Una partícula con una desviación de fase $\Delta\phi_i = \phi_i - \phi_s$ experimenta una fuerza restauradora dada por la ecuación diferencial de oscilación longitudinal:
-\begin{equation}
-\frac{d}{dn} \left( m_0 c^2 \beta_n^3 \gamma_n^3 \frac{d(\Delta\phi)}{dn} \right) + 2\pi q V_{\text{gap}} \sin(\phi_s) \Delta\phi = 0
+\Delta t_n = \frac{L_n}{\beta_n c} = \frac{1}{f_{\text{RF}}} \implies L_n = \beta_n \lambda = \frac{\beta_n c}{f_{\text{RF}}}.
 \end{equation}
 
-\subsection{Definición de Campos Eléctricos y Atenuación Geométrica}
-Definimos el gradiente medio pico por celda $E_{0,n}$ y el gradiente de aceleración síncrono efectivo $E_{\text{acc},n}$ como:
+\subsection{Ganancia de Energía y Estabilidad Longitudinal de Fase}
+La ganancia de energía cinética por celda para la partícula síncrona al atravesar el hueco de aceleración (\textit{gap}) de la celda $n$ viene dada por:
 \begin{equation}
-E_{0,n} = \frac{q V_{\text{gap}}}{L_n}, \quad E_{\text{acc},n} = \frac{\Delta T_n}{L_n} = E_{0,n} \cos(\phi_s)
+\Delta T_n = q V_{\text{gap}} \cos(\phi_s),
 \end{equation}
-A medida que $\beta_n$ aumenta y las celdas se expanden en la dirección longitudinal $z$, el campo efectivo por unidad de longitud decae de forma inversamente proporcional a $L_n$.
+donde $q = +1e$ es la carga elemental, $V_{\text{gap}} = 1.0\text{ MV}$ es la tensión pico efectiva en el hueco y $\phi_s = -30^\circ$ representa la fase síncrona nominal. La selección de un ángulo de fase negativo ($\phi_s < 0$) sitúa la aceleración en la ladera ascendente del pulso electromagnético, garantizando un pozo de potencial síncrono enfocado.
+
+Para pequeñas desviaciones de fase $\Delta\phi = \phi - \phi_s$, la dinámica de oscilación longitudinal de una partícula alrededor de la fase síncrona se rige por la ecuación diferencial:
+\begin{equation}
+\frac{d}{dn} \left( m_0 c^2 \beta_n^3 \gamma_n^3 \frac{d(\Delta\phi)}{dn} \right) + 2\pi q V_{\text{gap}} \sin(\phi_s) \Delta\phi = 0.
+\end{equation}
+
+\subsection{Mapeo Discreto Multipartícula}
+Para un conjunto de $N$ partículas, el transporte celda a celda dentro del simulador discreto se calcula actualizando individualmente la energía cinética $T_{i,n}$ y la fase de llegada $\phi_{i,n}$ de la partícula $i$ mediante el esquema iterativo:
+\begin{equation}
+T_{i, n+1} = T_{i, n} + q V_{\text{gap}} \cos(\phi_{i, n}),
+\end{equation}
+\begin{equation}
+\phi_{i, n+1} = \phi_{i, n} + 2\pi \left( \frac{L_n \cdot f_{\text{RF}}}{\beta_{i, n+1} c} - 1 \right).
+\end{equation}
+
+\subsection{Campos Eléctricos Efectivos y Atenuación Geométrica}
+Se definen el gradiente de campo medio por celda $E_{0,n}$ y el gradiente de aceleración síncrono efectivo $E_{\text{acc},n}$ como:
+\begin{equation}
+E_{0,n} = \frac{q V_{\text{gap}}}{L_n}, \quad E_{\text{acc},n} = \frac{\Delta T_n}{L_n} = E_{0,n} \cos(\phi_s).
+\end{equation}
+Debido al incremento continuo de la velocidad relativista ($\beta_n$) y al consecuente alargamiento longitudinal de las celdas ($L_n \propto \beta_n$), el gradiente acelerador efectivo por unidad de longitud $E_{\text{acc},n}$ experimenta una atenuación inversamente proporcional a la longitud de la celda a lo largo del eje del acelerador $z$.

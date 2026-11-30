@@ -65,17 +65,17 @@ def run_full_simulation():
     ) 
     hist_T, hist_phi = track_bunch(
         cell_lengths, T0_bunch, phi0_bunch, qV_gap=1.0, f_rf=352.2e6
-    )  #[cite: 14]
+    )  
 
     phi_final = hist_phi[-1]
     phi_s_rad = -30.0 * (3.141592653589793 / 180.0)
     captured = (
         abs((phi_final - phi_s_rad) * (180.0 / 3.141592653589793)) < 60.0
-    )  #[cite: 15]
+    ) 
     print(
         f"    -> Captura longitudinal (|Δϕ| < 60°):"
         f" {(sum(captured) / 3000) * 100:.1f}%"
-    )  #[cite: 15, 18]
+    )  
     
     plot_phase_space(
         hist_T,
