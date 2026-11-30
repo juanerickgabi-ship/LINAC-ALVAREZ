@@ -83,7 +83,7 @@ Los datos generados por la simulación se exportan automáticamente a la carpeta
 
 ---
 
-## 🚀 Ejecución del Proyecto
+## Ejecución del Proyecto
 
 Para ejecutar la simulación completa, generar todas las gráficas en la carpeta `figuras/` y generar los archivos numericos en formato `.csv` en la carpeta `resultados/` :
 
@@ -98,7 +98,7 @@ python P19-Acelerador-lineal.ipnyb
 
 ---
 
-## 📁 Estructura del Repositorio
+## Estructura del Repositorio
 
 - `src/`: Código fuente modular en Python.
 - `figuras/`: Gráficos en alta resolución del espacio de fases, celdas y errores.
