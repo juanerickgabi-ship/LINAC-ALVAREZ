@@ -4,7 +4,7 @@
 
 **Correo de contacto:** juanerick.gaby@gmail.com
 
-**Asignatura:** Física Computacional 2
+**Asignatura:** Herramientas para la física 2 - Grupo 3
 
 **Nombre del Proyecto:** Proyecto: P19 - Acelerador Lineal de Protones
 
